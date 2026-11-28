@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradeWise | Student Grade Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand"><span class="brand-mark">G</span><span>GradeWise</span></div>
+        <p class="nav-label">WORKSPACE</p>
+        <a class="nav-item active" href="#dashboard">▦ <span>Dashboard</span></a>
+        <a class="nav-item" href="#records">▤ <span>Student Records</span></a>
+        <div class="sidebar-note">
+            <div class="note-icon">✦</div>
+            <strong>Academic overview</strong>
+            <p>Track marks, grades and class performance in one place.</p>
+        </div>
+        <div class="sidebar-footer">F# Capstone Project<br><span>Student Grade Analyzer</span></div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">ACADEMIC MANAGEMENT</p>
+                <h1>Dashboard</h1>
+            </div>
+            <div class="profile"><div class="avatar">A</div><div><strong>Administrator</strong><small>Project demo</small></div></div>
+        </header>
+
+        <section class="welcome-row">
+            <div><h2>Student performance overview</h2><p>Review class results and manage student marks.</p></div>
+            <button class="primary-button" id="openFormButton">＋ Add student</button>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>Total records</span><span class="stat-icon purple">▤</span></div><strong id="totalRecords">0</strong><small>Student subject entries</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Class average</span><span class="stat-icon blue">％</span></div><strong id="average">0%</strong><small>Average percentage</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Pass records</span><span class="stat-icon green">✓</span></div><strong id="passCount">0</strong><small>40% and above</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Needs attention</span><span class="stat-icon orange">!</span></div><strong id="failCount">0</strong><small>Below 40%</small></article>
+        </section>
+
+        <section class="content-grid">
+            <article class="panel chart-panel">
+                <div class="panel-heading"><div><h3>Grade distribution</h3><p>Number of records in each grade</p></div></div>
+                <div class="chart-wrap"><canvas id="gradeChart"></canvas></div>
+            </article>
+            <article class="panel insight-panel">
+                <div><h3>Quick insight</h3><p>Use these figures to understand the class result.</p></div>
+                <div class="insight-highlight"><span>Current pass rate</span><strong id="passRate">0%</strong></div>
+                <p class="hint">A record is counted as a pass when the student scores at least 40% in that subject.</p>
+            </article>
+        </section>
+
+        <section class="panel records-panel" id="records">
+            <div class="records-heading"><div><h3>Student records</h3><p>Marks and calculated grades for each subject</p></div><input id="searchInput" class="search-input" type="search" placeholder="Search student or subject..."></div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>STUDENT</th><th>SUBJECT</th><th>MARKS</th><th>PERCENTAGE</th><th>GRADE</th><th>ACTION</th></tr></thead>
+                    <tbody id="studentTable"></tbody>
+                </table>
+                <p id="emptyMessage" class="empty-message" hidden>No student records found.</p>
+            </div>
+        </section>
+        <footer>GradeWise · Built with F# and ASP.NET Core</footer>
+    </main>
+
+    <div class="modal-backdrop" id="studentModal" hidden>
+        <form class="modal" id="studentForm">
+            <div class="modal-heading"><div><h2>Add student record</h2><p>Enter the student's marks for one subject.</p></div><button type="button" class="close-button" id="closeFormButton">×</button></div>
+            <label>Student name<input id="studentName" required maxlength="80" placeholder="e.g. Ananya Sharma"></label>
+            <label>Subject<input id="subjectName" required maxlength="80" placeholder="e.g. Mathematics"></label>
+            <div class="form-row">
+                <label>Marks obtained<input id="marks" type="number" min="0" required value="75"></label>
+                <label>Total marks<input id="totalMarks" type="number" min="1" required value="100"></label>
+            </div>
+            <p class="form-error" id="formError"></p>
+            <button class="primary-button full-button" type="submit">Save student record</button>
+        </form>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
